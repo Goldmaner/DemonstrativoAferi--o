@@ -1,0 +1,51 @@
+## ── Build outputs ────────────────────────────────────────────────
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ── NuGet ─────────────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+# Restore lock file (pode ser versionado se quiser builds reproduzíveis)
+# package.lock.json
+
+## ── Visual Studio ─────────────────────────────────────────────────
+.vs/
+*.vsidx
+*.vsp
+*.vspx
+*.vsscc
+*.vssscc
+
+## ── Visual Studio Code ────────────────────────────────────────────
+.vscode/
+
+## ── Rider / JetBrains ─────────────────────────────────────────────
+.idea/
+*.DotSettings.user
+
+## ── Arquivos temporários do SO ────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+## ── Arquivos de dados do usuário (NÃO versionar) ─────────────────
+# Projetos salvos pelo usuário ficam fora do repositório
+*.daf.json
+
+## ── Logs e crash dumps ────────────────────────────────────────────
+*.log
+*.txt.bak
+crash*.dmp
+
+## ── Publicação / deploy ───────────────────────────────────────────
+publish/
+dist/

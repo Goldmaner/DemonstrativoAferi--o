@@ -1,0 +1,88 @@
+﻿<Application x:Class="DemonstrativoAferição.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:conv="clr-namespace:DemonstrativoAferição.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <conv:StatusToBrushConverter x:Key="StatusToBrush"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <conv:BoolToOverrunBrushConverter x:Key="BoolToOverrunBrush"/>
+        <conv:CurrencyConverter x:Key="CurrencyConv"/>
+        <conv:PercentConverter x:Key="PercentConv"/>
+
+        <!-- Opções do campo Elemento de Despesa -->
+        <x:Array Type="sys:String" x:Key="ElementoDespesaOptions">
+            <sys:String>Pessoal</sys:String>
+            <sys:String>Materiais</sys:String>
+            <sys:String>Administrativas</sys:String>
+            <sys:String>Serviços de Terceiros</sys:String>
+            <sys:String>Outras Despesas</sys:String>
+            <sys:String>Imobilizado</sys:String>
+            <sys:String>Implantação</sys:String>
+        </x:Array>
+
+        <!-- Cores base -->
+        <SolidColorBrush x:Key="HeaderBrush" Color="#1565C0"/>
+        <SolidColorBrush x:Key="AltHeaderBrush" Color="#4A148C"/>
+        <SolidColorBrush x:Key="GreenBrush" Color="#2E7D32"/>
+        <SolidColorBrush x:Key="RedBrush" Color="#B71C1C"/>
+        <SolidColorBrush x:Key="RowAltBrush" Color="#F5F5F5"/>
+
+        <!-- Estilo base para Label -->
+        <Style TargetType="Label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Estilo base para TextBox -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#BBBBBB"/>
+        </Style>
+
+        <!-- Estilo para cabeçalho de DataGrid -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource HeaderBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="4,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Estilo alternado de linhas -->
+        <Style TargetType="DataGrid">
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource RowAltBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+        </Style>
+
+        <!-- Botão primário -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource HeaderBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Botão secundário -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderBrush" Value="#BBBBBB"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Application.Resources>
+</Application>
