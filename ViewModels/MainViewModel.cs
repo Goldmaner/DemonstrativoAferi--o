@@ -11,7 +11,7 @@ using Microsoft.Win32;
 
 namespace DemonstrativoAferição.ViewModels;
 
-public enum AppPage { Header, Previsto, Executado, Alteracao }
+public enum AppPage { Header, Instrucoes, ConciliacaoBancaria, Previsto, Executado, Alteracao }
 
 public partial class MainViewModel : ObservableObject
 {
@@ -33,6 +33,8 @@ public partial class MainViewModel : ObservableObject
     // ── Header (formulário) ──────────────────────────────────────────
     [ObservableProperty] private string _nomeOSC = string.Empty;
     [ObservableProperty] private string _nomeProjeto = string.Empty;
+    [ObservableProperty] private string _numeroTermo = string.Empty;
+    [ObservableProperty] private string _processoSEI = string.Empty;
     [ObservableProperty] private decimal _valorTotalPrevisto;
     [ObservableProperty] private decimal _valorTotalRepassado;
     [ObservableProperty] private decimal _valorAplicacao;
@@ -92,7 +94,8 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string _previstoGrandTotal = "R$ 0,00";
     [ObservableProperty] private string _executadoGrandTotal = "R$ 0,00";
     [ObservableProperty] private string _alteracaoGrandTotal = "0%";
-
+    // ── Re-seleção de linha após operações de grid ─────────────────
+    [ObservableProperty] private BudgetRowViewModel? _rowToSelect;
     // ── PA e alertas ─────────────────────────────────────────────────
     [ObservableProperty] private decimal _paTotal;
     [ObservableProperty] private string _paMessage = string.Empty;
@@ -140,6 +143,49 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(CanGoPrevMonth));
         OnPropertyChanged(nameof(MonthPageLabel));
         OnPropertyChanged(nameof(VisibleMonthHeaders));
+    }
+
+    partial void OnDataInicioChanged(DateTime value) => RefreshDateDependencies(false);
+    partial void OnDataFimChanged(DateTime value)    => RefreshDateDependencies(true);
+
+    private void RefreshDateDependencies(bool checkTruncation)
+    {
+        int newTotal = TotalMeses;
+
+        // Garante que todas as linhas existentes tenham capacidade para o novo total
+        foreach (var r in PrevistoRows)  r.GetModel().EnsureMonthCapacity(newTotal);
+        foreach (var r in ExecutadoRows) r.GetModel().EnsureMonthCapacity(newTotal);
+
+        // Corrige o índice de página se for além do novo total
+        if (MonthPageIndex >= TotalMonthPages)
+            MonthPageIndex = Math.Max(0, TotalMonthPages - 1);
+
+        // Notifica as propriedades derivadas
+        OnPropertyChanged(nameof(TotalMeses));
+        OnPropertyChanged(nameof(TotalMonthPages));
+        OnPropertyChanged(nameof(CanGoNextMonth));
+        OnPropertyChanged(nameof(CanGoPrevMonth));
+        OnPropertyChanged(nameof(MonthPageLabel));
+        OnPropertyChanged(nameof(VisibleMonthHeaders));
+        OnPropertyChanged(nameof(IsHeaderComplete));
+
+        // Avisa se há dados preenchidos além do novo limite
+        if (checkTruncation && PrevistoRows.Count > 0)
+        {
+            bool hasDataBeyond = PrevistoRows
+                .Select(r => r.GetModel())
+                .Any(m =>
+                    (m.ValoresPrevisto.Count  > newTotal && m.ValoresPrevisto.Skip(newTotal).Any(v => v != 0m)) ||
+                    (m.ValoresExecutado.Count > newTotal && m.ValoresExecutado.Skip(newTotal).Any(v => v != 0m)));
+
+            if (hasDataBeyond)
+                MessageBox.Show(
+                    $"⚠ Atenção: há valores preenchidos nos meses além do mês {newTotal}.\n\n" +
+                    "Esses dados não serão excluídos, mas ficarão fora do intervalo visível.\n" +
+                    "Para acessá-los novamente, restaure o período original.",
+                    "Dados fora do período",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void RefreshPageOnAllRows()
@@ -195,6 +241,99 @@ public partial class MainViewModel : ObservableObject
         execRow.SetPage(offset);
         altRow.SetPage(offset);
         IsDirty = true;
+    }
+
+    // ── Mover linhas para cima/baixo e inserir entre linhas ──────────
+
+    [RelayCommand]
+    private void MoveItemUp(BudgetRowViewModel? row)
+    {
+        if (row == null) return;
+        MoveRow(row, -1);
+    }
+
+    [RelayCommand]
+    private void MoveItemDown(BudgetRowViewModel? row)
+    {
+        if (row == null) return;
+        MoveRow(row, +1);
+    }
+
+    private void MoveRow(BudgetRowViewModel row, int direction)
+    {
+        int pIdx = IndexById(PrevistoRows, row.Id);
+        int eIdx = IndexById(ExecutadoRows, row.Id);
+
+        if (pIdx >= 0)
+        {
+            int newP = pIdx + direction;
+            if (newP < 0 || newP >= PrevistoRows.Count) return;
+            PrevistoRows.Move(pIdx, newP);
+        }
+        if (eIdx >= 0)
+        {
+            int newE = eIdx + direction;
+            if (newE < 0 || newE >= ExecutadoRows.Count) return;
+            ExecutadoRows.Move(eIdx, newE);
+        }
+
+        // AlteracaoRows segue a mesma ordem de Executado
+        var aIdx = -1;
+        for (int i = 0; i < AlteracaoRows.Count; i++)
+            if (AlteracaoRows[i].Id == row.Id) { aIdx = i; break; }
+        if (aIdx >= 0)
+        {
+            int newA = aIdx + direction;
+            if (newA >= 0 && newA < AlteracaoRows.Count)
+                AlteracaoRows.Move(aIdx, newA);
+        }
+
+        // Sinaliza a View para re-selecionar esta linha
+        RowToSelect = null;
+        RowToSelect = row;
+
+        IsDirty = true;
+    }
+
+    [RelayCommand]
+    private void InsertItemBefore(BudgetRowViewModel? row)
+    {
+        int insertIdx = row != null ? IndexById(PrevistoRows, row.Id) : PrevistoRows.Count;
+        if (insertIdx < 0) insertIdx = PrevistoRows.Count;
+
+        var item = new ExpenseItem();
+        item.EnsureMonthCapacity(TotalMeses);
+        int offset = MonthPageIndex * MonthsPerPage;
+
+        var prevRow = new BudgetRowViewModel(item, false, OnExecutadoChanged);
+        prevRow.LoadFromModel();
+        prevRow.SetPage(offset);
+        PrevistoRows.Insert(insertIdx, prevRow);
+
+        int eInsert = row != null ? IndexById(ExecutadoRows, row.Id) : ExecutadoRows.Count;
+        if (eInsert < 0) eInsert = ExecutadoRows.Count;
+        var execRow = new BudgetRowViewModel(item, true, OnExecutadoChanged);
+        execRow.LoadFromModel();
+        execRow.SetPage(offset);
+        ExecutadoRows.Insert(eInsert, execRow);
+
+        int aInsert = eInsert < AlteracaoRows.Count ? eInsert : AlteracaoRows.Count;
+        var altRow = new AlteracaoRowViewModel(item, Calc, ValorTotalPrevisto);
+        altRow.SetPage(offset);
+        AlteracaoRows.Insert(aInsert, altRow);
+
+        // Sinaliza a View para selecionar a nova linha
+        RowToSelect = null;
+        RowToSelect = prevRow;
+
+        IsDirty = true;
+    }
+
+    private static int IndexById(ObservableCollection<BudgetRowViewModel> list, Guid id)
+    {
+        for (int i = 0; i < list.Count; i++)
+            if (list[i].Id == id) return i;
+        return -1;
     }
 
     [RelayCommand]
@@ -434,6 +573,8 @@ public partial class MainViewModel : ObservableObject
     {
         NomeOSC = NomeOSC,
         NomeProjeto = NomeProjeto,
+        NumeroTermo = NumeroTermo,
+        ProcessoSEI = ProcessoSEI,
         ValorTotalPrevisto = ValorTotalPrevisto,
         ValorTotalRepassado = ValorTotalRepassado,
         ValorAplicacao = ValorAplicacao,
@@ -466,6 +607,8 @@ public partial class MainViewModel : ObservableObject
 
         NomeOSC = data.Header.NomeOSC;
         NomeProjeto = data.Header.NomeProjeto;
+        NumeroTermo = data.Header.NumeroTermo;
+        ProcessoSEI = data.Header.ProcessoSEI;
         ValorTotalPrevisto = data.Header.ValorTotalPrevisto;
         ValorTotalRepassado = data.Header.ValorTotalRepassado;
         ValorAplicacao = data.Header.ValorAplicacao;
@@ -503,6 +646,8 @@ public partial class MainViewModel : ObservableObject
         AlteracaoRows.Clear();
         NomeOSC = string.Empty;
         NomeProjeto = string.Empty;
+        NumeroTermo = string.Empty;
+        ProcessoSEI = string.Empty;
         ValorTotalPrevisto = 0;
         ValorTotalRepassado = 0;
         ValorAplicacao = 0;

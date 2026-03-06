@@ -88,13 +88,105 @@
                 <views:HeaderFormView/>
             </TabItem>
 
-            <!-- ─── TAB 2: PREVISTO ──────────────────────────────── -->
-            <TabItem Header="  2. Previsto  ">
+            <!-- ─── TAB 2: INSTRUÇÕES ────────────────────────────── -->
+            <TabItem Header="  2. Instruções  ">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
+                    <StackPanel Margin="24" MaxWidth="860">
+                        <TextBlock Text="📋 Como preencher o Demonstrativo de Aferição"
+                                   FontSize="20" FontWeight="Bold" Foreground="#1565C0" Margin="0,0,0,16"/>
+
+                        <Border Background="#E3F2FD" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">Passo 1 — Cabeçalho:</Run>
+                                <Run> Preencha todos os campos da aba "1. Cabeçalho": Nome da OSC, Nome do Projeto, Número do Termo, Processo SEI, Valor Total Previsto (VTP), Valor Repassado, Valor de Aplicação (rendimentos) e as datas de início e fim do projeto. O VTP é o denominador de todos os cálculos de remanejamento.</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#E8F5E9" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">Passo 2 — Conciliação Bancária:</Run>
+                                <Run> (Seção reservada para registro futuro da conciliação bancária do projeto. Será detalhada em versão posterior.)</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#FFF3E0" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">Passo 3 — Previsto:</Run>
+                                <Run> Clique em "+ Adicionar Item" para inserir linhas de despesa. Selecione o Elemento de Despesa no dropdown, digite o nome do Item de Despesa e preencha os valores mensais. Você pode colar dados direto do Excel (Ctrl+V) nas células de valor ou no campo "Item de Despesa". Use os botões ▲/▼ para reordenar linhas e "Inserir Acima" para adicionar entre linhas existentes.</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#F3E5F5" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">Passo 4 — Executado:</Run>
+                                <Run> Os itens do Previsto são espelhados automaticamente. Preencha os valores realmente executados em cada mês. Células amarelas indicam que o valor executado excedeu o previsto naquele mês. Para despesas que não constam no plano original, use o botão "+ Só Executado" — essas linhas aparecerão em verde.</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#EDE7F6" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">Passo 5 — % de Alteração:</Run>
+                                <Run> Esta aba é calculada automaticamente. O PRA (Percentual de Remanejamento Acumulado) de cada célula é: max(0, (Executado − Previsto) / VTP). O PA (Percentual de Autonomia) é a soma de todos os PRAs. Se PA ≤ 15%, o remanejamento está dentro da autonomia. Se PA > 15%, é necessário Termo Aditivo.</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#FFF9C4" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">💾 Salvar e Exportar:</Run>
+                                <Run> Use o botão verde "SALVAR" na barra superior para salvar seu progresso (formato .daf.json). Exporte para PDF ou CSV a qualquer momento. O CSV só é habilitado quando o cabeçalho estiver completo.</Run>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Background="#FFEBEE" CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                            <TextBlock TextWrapping="Wrap" FontSize="13">
+                                <Run FontWeight="Bold">📋 Colar do Excel:</Run>
+                                <Run> Selecione as células no Excel, copie (Ctrl+C), então selecione a célula de destino na tabela e cole (Ctrl+V). Os valores serão distribuídos automaticamente pelas linhas e colunas a partir da célula selecionada. Aceita tanto vírgula (1.200,50) quanto ponto (1200.50) como separador decimal.</Run>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ─── TAB 3: CONCILIAÇÃO BANCÁRIA ──────────────────── -->
+            <TabItem Header="  3. Conciliação Bancária  ">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="24" MaxWidth="860">
+                        <TextBlock Text="🏦 Conciliação Bancária"
+                                   FontSize="20" FontWeight="Bold" Foreground="#1565C0" Margin="0,0,0,16"/>
+                        <Border Background="#FFF9C4" CornerRadius="6" Padding="20">
+                            <TextBlock TextWrapping="Wrap" FontSize="14">
+                                <Run FontWeight="Bold">⚠ Seção em construção.</Run>
+                                <LineBreak/>
+                                <LineBreak/>
+                                <Run>Esta seção será implementada em uma próxima versão com base nas especificações de conciliação bancária a serem fornecidas.</Run>
+                                <LineBreak/>
+                                <LineBreak/>
+                                <Run>Por enquanto, prossiga para as abas de Previsto e Executado.</Run>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ─── TAB 4: PREVISTO ──────────────────────────────── -->
+            <TabItem Header="  4. Previsto  ">
                 <DockPanel Margin="8">
                     <!-- Toolbar -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
                         <Button Content="+ Adicionar Item" Command="{Binding AddItemCommand}"
-                                Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                                Style="{StaticResource PrimaryButton}" Margin="0,0,4,0"/>
+                        <Button Content="Inserir Acima" Command="{Binding InsertItemBeforeCommand}"
+                                CommandParameter="{Binding ElementName=PrevistoGrid, Path=SelectedItem}"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,4,0"
+                                ToolTip="Insere uma nova linha acima da selecionada"/>
+                        <Button Content="▲" Command="{Binding MoveItemUpCommand}"
+                                CommandParameter="{Binding ElementName=PrevistoGrid, Path=SelectedItem}"
+                                Style="{StaticResource SecondaryButton}" Padding="8,5" Margin="0,0,2,0"
+                                ToolTip="Mover linha para cima"/>
+                        <Button Content="▼" Command="{Binding MoveItemDownCommand}"
+                                CommandParameter="{Binding ElementName=PrevistoGrid, Path=SelectedItem}"
+                                Style="{StaticResource SecondaryButton}" Padding="8,5" Margin="0,0,4,0"
+                                ToolTip="Mover linha para baixo"/>
                         <Button Content="✕ Remover Selecionado" Command="{Binding RemoveItemCommand}"
                                 CommandParameter="{Binding ElementName=PrevistoGrid, Path=SelectedItem}"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,16,0"/>
@@ -162,8 +254,8 @@
                 </DockPanel>
             </TabItem>
 
-            <!-- ─── TAB 3: EXECUTADO ─────────────────────────────── -->
-            <TabItem Header="  3. Executado  ">
+            <!-- ─── TAB 5: EXECUTADO ───────────────────────────── -->
+            <TabItem Header="  5. Executado  ">
                 <DockPanel Margin="8">
                     <!-- Toolbar -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
@@ -173,9 +265,6 @@
                                 Background="#388E3C" Foreground="White" FontWeight="SemiBold"
                                 Padding="10,6" BorderThickness="0" Cursor="Hand" Margin="0,0,8,0"
                                 ToolTip="Adiciona item exclusivo de Executado (aparece em verde)"/>
-                        <Button Content="✕ Remover Selecionado" Command="{Binding RemoveItemCommand}"
-                                CommandParameter="{Binding ElementName=ExecutadoGrid, Path=SelectedItem}"
-                                Style="{StaticResource SecondaryButton}" Margin="0,0,16,0"/>
                         <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="0,0,16,0"/>
                         <Button Content="◀ Meses Anteriores" Command="{Binding PrevMonthPageCommand}"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,4,0"
@@ -288,8 +377,8 @@
                 </DockPanel>
             </TabItem>
 
-            <!-- ─── TAB 4: % DE ALTERAÇÃO ────────────────────────── -->
-            <TabItem Header="  4. % de Alteração  ">
+            <!-- ─── TAB 6: % DE ALTERAÇÃO ────────────────────── -->
+            <TabItem Header="  6. % de Alteração  ">
                 <DockPanel Margin="8">
 
                     <!-- PA Status Banner -->

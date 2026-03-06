@@ -73,6 +73,7 @@ public partial class BudgetRowViewModel : ObservableObject
         while (ActiveValues.Count <= idx) ActiveValues.Add(0m);
         ActiveValues[idx] = value;
         NotifySlot(slot);
+        OnPropertyChanged(nameof(Total));
         _onValueChanged?.Invoke();
     }
 

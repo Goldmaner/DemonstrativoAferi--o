@@ -7,6 +7,8 @@ public class ProjectHeader
 {
     public string NomeOSC { get; set; } = string.Empty;
     public string NomeProjeto { get; set; } = string.Empty;
+    public string NumeroTermo { get; set; } = string.Empty;
+    public string ProcessoSEI { get; set; } = string.Empty;
 
     /// <summary>VTP — Valor Total da Parceria. Denominador constante para todos os cálculos de %.</summary>
     public decimal ValorTotalPrevisto { get; set; }

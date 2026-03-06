@@ -62,6 +62,16 @@ public partial class MainWindow : Window
         {
             UpdateMonthColumnHeaders();
         }
+
+        // Após mover ou inserir linha, re-seleciona a linha no grid Previsto
+        if (e.PropertyName == nameof(MainViewModel.RowToSelect) && _vm.RowToSelect != null)
+        {
+            Dispatcher.InvokeAsync(() =>
+            {
+                PrevistoGrid.SelectedItem = _vm.RowToSelect;
+                PrevistoGrid.ScrollIntoView(_vm.RowToSelect);
+            }, System.Windows.Threading.DispatcherPriority.Background);
+        }
     }
 
     // ── Colar do Excel (Ctrl+V) ──────────────────────────────────────
@@ -96,12 +106,17 @@ public partial class MainWindow : Window
             for (int c = 0; c < cells.Length; c++)
             {
                 int colIdx = startColIdx + c;
+                var cellText = cells[c].Trim();
+                if (string.IsNullOrEmpty(cellText)) continue;
+
+                // Coluna 0 = Elemento, 1 = Qtd, 2 = Item de Despesa
+                if (colIdx == 0) { rowVm.ElementoDespesa = cellText; continue; }
+                if (colIdx == 1) { if (int.TryParse(cellText, out int q)) rowVm.Quantidade = q; continue; }
+                if (colIdx == 2) { rowVm.ItemDespesa = cellText; continue; }
+
                 // Colunas de meses começam no índice 3 (após Elemento, Qtd, Item)
                 int monthSlot = colIdx - 3; // 0-based dentro da página atual
                 if (monthSlot < 0 || monthSlot > 11) continue;
-
-                var cellText = cells[c].Trim();
-                if (string.IsNullOrEmpty(cellText)) continue;
 
                 // Tenta pt-BR (vírgula como decimal) e depois invariant (ponto como decimal)
                 if (!decimal.TryParse(cellText, NumberStyles.Number, ptBR, out decimal val))

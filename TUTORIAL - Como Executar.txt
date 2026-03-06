@@ -1,0 +1,114 @@
+═══════════════════════════════════════════════════════════════
+  DEMONSTRATIVO DE AFERIÇÃO DE REMANEJAMENTO ORÇAMENTÁRIO
+  Tutorial de Instalação e Uso
+═══════════════════════════════════════════════════════════════
+
+1. COMO EXECUTAR O PROGRAMA
+───────────────────────────────────────────────────────────────
+
+  a) Descompacte o arquivo ZIP recebido em uma pasta de sua 
+     preferência (ex: C:\DemonstrativoAferição).
+
+  b) Abra a pasta e localize o arquivo:
+     DemonstrativoAferição.exe
+
+  c) Dê DUPLO CLIQUE no arquivo .exe para executar.
+
+
+2. AVISO DO WINDOWS SMARTSCREEN
+───────────────────────────────────────────────────────────────
+
+  Na primeira execução, o Windows pode exibir uma tela azul 
+  com a mensagem:
+
+  "O Windows protegeu o computador"
+  "O Microsoft Defender SmartScreen impediu que um aplicativo 
+   não reconhecido fosse iniciado."
+
+  ISSO É NORMAL — o programa não possui assinatura digital 
+  paga, mas é seguro.
+
+  Para prosseguir:
+
+  ► Clique em "Mais informações" (link azul abaixo do texto)
+  ► Aparecerá o botão "Executar mesmo assim"
+  ► Clique nele
+
+  O programa abrirá normalmente.
+
+
+3. DESBLOQUEAR PERMANENTEMENTE (OPCIONAL)
+───────────────────────────────────────────────────────────────
+
+  Para não ver essa tela toda vez:
+
+  a) Clique com botão DIREITO no DemonstrativoAferição.exe
+  b) Selecione "Propriedades"
+  c) Na aba "Geral", localize a mensagem no rodapé:
+     "Este arquivo veio de outro computador e pode ser 
+      bloqueado para ajudar a proteger o computador."
+  d) Marque a caixa [ ] Desbloquear
+  e) Clique em "OK"
+
+  Pronto! O programa abrirá direto nas próximas vezes.
+
+
+4. REQUISITOS DO SISTEMA
+───────────────────────────────────────────────────────────────
+
+  • Windows 10 ou superior (64 bits)
+  • Não é necessário instalar nenhum programa adicional
+    (o executável já inclui tudo que precisa)
+
+
+5. COMO USAR O PROGRAMA
+───────────────────────────────────────────────────────────────
+
+  O programa possui 6 abas:
+
+  1. Cabeçalho
+     Preencha os dados do projeto: nome da OSC, nome do 
+     projeto, Nº do Termo, Processo SEI, VTP (Valor Total 
+     Previsto), valor repassado, rendimentos e datas de 
+     início/fim.
+
+  2. Instruções
+     Leia as instruções detalhadas de como preencher cada 
+     seção do demonstrativo.
+
+  3. Conciliação Bancária
+     Reservada para uso futuro.
+
+  4. Previsto
+     Adicione linhas de despesa e preencha os valores mensais 
+     planejados no Plano de Trabalho aprovado.
+
+  5. Executado
+     Os itens do Previsto são copiados automaticamente. 
+     Preencha os valores realmente gastos em cada mês.
+
+  6. % de Alteração
+     Calculada automaticamente. Mostra o PRA (Percentual de 
+     Remanejamento) e o PA (Percentual Acumulado). Se PA > 15%,
+     é necessário Termo Aditivo.
+
+
+6. DICAS ÚTEIS
+───────────────────────────────────────────────────────────────
+
+  • SALVAR: Use o botão verde "SALVAR" na barra superior ou 
+    Ctrl+S. O arquivo salvo é .daf.json.
+
+  • COLAR DO EXCEL: Copie as células no Excel (Ctrl+C), 
+    selecione a célula destino na tabela e cole (Ctrl+V).
+
+  • EXPORTAR PDF: Gera um relatório paginado completo.
+
+  • EXPORTAR CSV: Gera um arquivo ZIP com 3 planilhas 
+    (previsto, executado, alteração). Só funciona com o 
+    cabeçalho preenchido.
+
+
+═══════════════════════════════════════════════════════════════
+  Em caso de dúvidas, entre em contato com a equipe técnica.
+═══════════════════════════════════════════════════════════════

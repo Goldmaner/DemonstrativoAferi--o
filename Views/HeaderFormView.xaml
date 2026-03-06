@@ -28,6 +28,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="12"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
                     <!-- Nome da OSC -->
@@ -40,36 +42,50 @@
                     <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4"
                              Text="{Binding NomeProjeto, UpdateSourceTrigger=PropertyChanged}"/>
 
+                    <!-- Número do Termo -->
+                    <Label Grid.Row="4" Grid.Column="0" Content="Número do Termo:"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" MaxLength="30"
+                             Text="{Binding NumeroTermo, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.ToolTip>Número do Termo de Colaboração/Fomento (máx. 30 caracteres).</TextBox.ToolTip>
+                    </TextBox>
+
+                    <!-- Processo SEI -->
+                    <Label Grid.Row="4" Grid.Column="3" Content="Processo SEI (Prest. Contas):"/>
+                    <TextBox Grid.Row="4" Grid.Column="4" MaxLength="20"
+                             Text="{Binding ProcessoSEI, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.ToolTip>Número do Processo SEI de Prestação de Contas (máx. 20 caracteres).</TextBox.ToolTip>
+                    </TextBox>
+
                     <!-- VTP -->
-                    <Label Grid.Row="4" Grid.Column="0" Content="Valor Total Previsto (VTP):"/>
-                    <TextBox Grid.Row="4" Grid.Column="1"
+                    <Label Grid.Row="6" Grid.Column="0" Content="Valor Total Previsto (VTP):"/>
+                    <TextBox Grid.Row="6" Grid.Column="1"
                              Text="{Binding ValorTotalPrevisto, UpdateSourceTrigger=LostFocus, StringFormat=N2}">
                         <TextBox.ToolTip>Denominador constante de todos os cálculos de %. Deve corresponder ao Plano de Trabalho aprovado.</TextBox.ToolTip>
                     </TextBox>
 
                     <!-- Valor Repassado -->
-                    <Label Grid.Row="4" Grid.Column="3" Content="Valor Total Repassado:"/>
-                    <TextBox Grid.Row="4" Grid.Column="4"
+                    <Label Grid.Row="6" Grid.Column="3" Content="Valor Total Repassado:"/>
+                    <TextBox Grid.Row="6" Grid.Column="4"
                              Text="{Binding ValorTotalRepassado, UpdateSourceTrigger=LostFocus, StringFormat=N2}">
                         <TextBox.ToolTip>Teto para o valor executado. Usuário não pode inserir execução acima deste valor (exceto rendimentos).</TextBox.ToolTip>
                     </TextBox>
 
                     <!-- Valor de Aplicação -->
-                    <Label Grid.Row="6" Grid.Column="0" Content="Valor de Aplicação (Rendimentos):"/>
-                    <TextBox Grid.Row="6" Grid.Column="1"
+                    <Label Grid.Row="8" Grid.Column="0" Content="Valor de Aplicação (Rendimentos):"/>
+                    <TextBox Grid.Row="8" Grid.Column="1"
                              Text="{Binding ValorAplicacao, UpdateSourceTrigger=LostFocus, StringFormat=N2}">
                         <TextBox.ToolTip>Rendimentos financeiros. Contribuição para o limite de 15% = 0%. Registrado como log no Demonstrativo.</TextBox.ToolTip>
                     </TextBox>
 
                     <!-- Datas -->
-                    <Label Grid.Row="6" Grid.Column="3" Content="Início do Projeto:"/>
-                    <DatePicker Grid.Row="6" Grid.Column="4"
+                    <Label Grid.Row="8" Grid.Column="3" Content="Início do Projeto:"/>
+                    <DatePicker Grid.Row="8" Grid.Column="4"
                                 SelectedDate="{Binding DataInicio}"
                                 FirstDayOfWeek="Sunday"/>
 
                     <!-- Fim -->
-                    <Label Grid.Row="8" Grid.Column="3" Content="Fim do Projeto:"/>
-                    <DatePicker Grid.Row="8" Grid.Column="4"
+                    <Label Grid.Row="10" Grid.Column="3" Content="Fim do Projeto:"/>
+                    <DatePicker Grid.Row="10" Grid.Column="4"
                                 SelectedDate="{Binding DataFim}"/>
                 </Grid>
             </Border>
